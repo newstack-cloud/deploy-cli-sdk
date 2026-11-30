@@ -11,6 +11,7 @@ import (
 	"github.com/newstack-cloud/bluelink/libs/blueprint-state/postgres"
 	"github.com/newstack-cloud/bluelink/libs/blueprint/core"
 	"github.com/newstack-cloud/bluelink/libs/blueprint/state"
+	"github.com/newstack-cloud/bluelink/libs/common/crypto"
 	"github.com/spf13/afero"
 )
 
@@ -149,6 +150,17 @@ func wrapMemfileLoadError(config *StateConfig, err error) error {
 			Code:    ErrCodeStateUnavailable,
 			Message: "the memfile state could not be loaded",
 			Err:     err,
+		}
+	}
+
+	if errors.Is(err, crypto.ErrNotEnvelope) {
+		return &StateAccessError{
+			Code:    ErrCodeStateDecryptionFailed,
+			Message: "some of the state is not encrypted",
+			Hint: "Some state files are not encrypted, usually because they were written before " +
+				"encryption was enabled. Encrypt them by running bluelink-deploy-engine reencrypt-state " +
+				"with the deploy engine stopped.",
+			Err: err,
 		}
 	}
 
