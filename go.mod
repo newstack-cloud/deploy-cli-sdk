@@ -20,10 +20,10 @@ require (
 	github.com/charmbracelet/lipgloss v1.1.1-0.20250404203927-76690c660834
 	github.com/charmbracelet/x/exp/teatest v0.0.0-20261011004359-2acd7e345453
 	github.com/jackc/pgx/v5 v5.11.0
-	github.com/newstack-cloud/bluelink/libs/blueprint v0.56.0
-	github.com/newstack-cloud/bluelink/libs/blueprint-state v0.12.0
+	github.com/newstack-cloud/bluelink/libs/blueprint v0.57.0
+	github.com/newstack-cloud/bluelink/libs/blueprint-state v0.13.1
 	github.com/newstack-cloud/bluelink/libs/common v0.6.0
-	github.com/newstack-cloud/bluelink/libs/deploy-engine-client v0.5.2
+	github.com/newstack-cloud/bluelink/libs/deploy-engine-client v0.6.0
 	github.com/spf13/afero v1.15.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10

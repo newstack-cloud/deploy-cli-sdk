@@ -19,9 +19,10 @@ const (
 	encryptionConfigHint = "Check state.encryption in the deploy engine config, and any " +
 		"BLUELINK_DEPLOY_ENGINE_STATE_ENCRYPTION_* environment variables."
 	stateDecryptionHint = "Check that the configured key is the one this state was encrypted with. " +
-		"If the key has been rotated, list the old key under state.encryption.previous_keys. " +
-		"If the state was written before encryption was enabled, encrypt it with the " +
-		"deploy engine's reencrypt-state command."
+		"If the key has been rotated, list the old key under state.encryption.previous_keys."
+	notEncryptedStateHint = "Some state files are not encrypted, usually because they were written " +
+		"before encryption was enabled. Encrypt them by running bluelink-deploy-engine " +
+		"reencrypt-state with the deploy engine stopped."
 	plaintextExportWarning = "State is encrypted at rest but the export file is not; it can contain " +
 		"resolved secrets, so encrypt the export or store it securely and remove it once it is no " +
 		"longer needed"
@@ -198,12 +199,8 @@ func (s *StateEncryptionTestSuite) Test_suggests_reencrypting_state_written_befo
 
 	s.assertStateAccessError(err, ErrCodeStateDecryptionFailed)
 	explanation := ExplainError(err)
-	s.Equal(
-		`"/test/state/instance_index.json" is not encrypted, so this state was written before `+
-			"encryption was enabled; re-encrypt the state directory or start from an empty one",
-		explanation.Cause,
-	)
-	s.Equal(stateDecryptionHint, explanation.Hint)
+	s.Equal("some of the state is not encrypted", explanation.Summary)
+	s.Equal(notEncryptedStateHint, explanation.Hint)
 }
 
 func (s *StateEncryptionTestSuite) Test_a_refused_import_leaves_an_empty_encrypted_store_without_a_salt() {

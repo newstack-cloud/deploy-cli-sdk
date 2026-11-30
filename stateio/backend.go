@@ -168,9 +168,7 @@ func wrapMemfileLoadError(config *StateConfig, err error) error {
 		Code:    ErrCodeStateDecryptionFailed,
 		Message: "the state could not be decrypted",
 		Hint: "Check that the configured key is the one this state was encrypted with. " +
-			"If the key has been rotated, list the old key under state.encryption.previous_keys. " +
-			"If the state was written before encryption was enabled, encrypt it with the " +
-			"deploy engine's reencrypt-state command.",
+			"If the key has been rotated, list the old key under state.encryption.previous_keys.",
 		Err: err,
 	}
 }
