@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.10.2](https://github.com/newstack-cloud/deploy-cli-sdk/compare/v0.10.1...v0.10.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **stateio:** tell state written before encryption apart from a wrong key ([048dff0](https://github.com/newstack-cloud/deploy-cli-sdk/commit/048dff00176b94760175c8cd16ebdb6e48a5912e))
+
+
+### Dependencies
+
+* update blueprint, blueprint-state and deploy-engine-client to their latest releases ([9d37d8e](https://github.com/newstack-cloud/deploy-cli-sdk/commit/9d37d8e8bf22c11fd9338810902a7711203e5fd7))
+
 ## [0.10.1](https://github.com/newstack-cloud/deploy-cli-sdk/compare/v0.10.0...v0.10.1) (2026-11-26)
 
 
